@@ -1,0 +1,511 @@
+/* ==================================================
+   GOOGLE FONT
+================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+
+/* ==================================================
+   GLOBAL STYLES
+================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+
+/* ==================================================
+   MAIN APP BACKGROUND
+================================================== */
+.app {
+  min-height: 100vh;
+  padding: 20px;
+
+  /* Premium gradient background */
+  background:
+    radial-gradient(circle at top left, #2563eb 0%, transparent 30%),
+    radial-gradient(circle at bottom right, #06b6d4 0%, transparent 30%),
+    linear-gradient(135deg, #0f172a, #1e293b);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  transition: all 0.4s ease;
+}
+
+/* Dark Mode */
+.dark {
+  background:
+    radial-gradient(circle at top left, #0f172a, transparent 30%),
+    linear-gradient(135deg, #020617, #0f172a);
+}
+
+
+/* ==================================================
+   MAIN CONTAINER
+================================================== */
+.container {
+  width: 100%;
+  max-width: 950px;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+
+  border-radius: 28px;
+
+  padding: 28px;
+
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.25),
+    inset 0 1px 1px rgba(255,255,255,0.1);
+
+  animation: fadeIn 0.8s ease;
+}
+
+
+/* ==================================================
+   HEADER
+================================================== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 28px;
+}
+
+.header h1 {
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+
+/* ==================================================
+   THEME BUTTON
+================================================== */
+.theme-btn {
+  border: none;
+  outline: none;
+
+  padding: 12px 24px;
+
+  border-radius: 14px;
+
+  cursor: pointer;
+
+  color: white;
+  font-weight: 600;
+
+  background: linear-gradient(135deg, #f59e0b, #f97316);
+
+  transition: all 0.3s ease;
+}
+
+.theme-btn:hover {
+  transform: translateY(-4px);
+
+  box-shadow: 0 12px 24px rgba(249,115,22,0.4);
+}
+
+
+/* ==================================================
+   TASK FORM
+================================================== */
+.task-form {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 12px;
+
+  margin-bottom: 22px;
+}
+
+
+/* ==================================================
+   INPUTS / SELECTS / SEARCH
+================================================== */
+.task-form input,
+.task-form select,
+.search {
+  width: 100%;
+
+  padding: 14px 16px;
+
+  border: 1px solid rgba(255,255,255,0.12);
+  outline: none;
+
+  border-radius: 14px;
+
+  background: rgba(255,255,255,0.1);
+
+  color: white;
+  font-size: 0.95rem;
+
+  transition: all 0.3s ease;
+}
+
+.task-form input:focus,
+.task-form select:focus,
+.search:focus {
+  border-color: #06b6d4;
+
+  box-shadow: 0 0 0 4px rgba(6,182,212,0.2);
+}
+
+.task-form input::placeholder,
+.search::placeholder {
+  color: rgba(255,255,255,0.65);
+}
+
+.task-form select option {
+  color: #000;
+}
+
+
+/* ==================================================
+   ADD BUTTON
+================================================== */
+.task-form button {
+  border: none;
+  border-radius: 14px;
+
+  padding: 14px 24px;
+
+  cursor: pointer;
+
+  color: white;
+  font-weight: 600;
+
+  background: linear-gradient(135deg, #10b981, #14b8a6);
+
+  transition: all 0.3s ease;
+}
+
+.task-form button:hover {
+  transform: translateY(-3px);
+
+  box-shadow: 0 10px 20px rgba(16,185,129,0.35);
+}
+
+
+/* ==================================================
+   SEARCH BAR
+================================================== */
+.search {
+  margin-bottom: 20px;
+}
+
+
+/* ==================================================
+   FILTER BUTTONS
+================================================== */
+.filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.filters button {
+  flex: 1;
+
+  border: none;
+  padding: 12px;
+
+  border-radius: 14px;
+
+  color: white;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.filters button:nth-child(1) {
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+}
+
+.filters button:nth-child(2) {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+}
+
+.filters button:nth-child(3) {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+.filters button:hover {
+  transform: translateY(-4px);
+}
+
+
+/* ==================================================
+   PROGRESS BAR
+================================================== */
+.progress-container {
+  width: 100%;
+  height: 14px;
+
+  border-radius: 50px;
+  overflow: hidden;
+
+  background: rgba(255,255,255,0.1);
+
+  margin-bottom: 12px;
+}
+
+.progress-bar {
+  height: 100%;
+
+  border-radius: 50px;
+
+  background:
+    linear-gradient(90deg, #06b6d4, #22c55e);
+
+  transition: width 0.5s ease;
+}
+
+.progress-text {
+  text-align: center;
+  color: white;
+  margin-bottom: 24px;
+}
+
+
+/* ==================================================
+   TASK CARD
+================================================== */
+.task-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 20px;
+  margin-bottom: 16px;
+
+  border-radius: 18px;
+
+  background: rgba(255,255,255,0.08);
+
+  border: 1px solid rgba(255,255,255,0.08);
+
+  transition: all 0.3s ease;
+
+  animation: popIn 0.3s ease;
+}
+
+.task-card:hover {
+  transform: translateY(-6px);
+
+  box-shadow: 0 18px 32px rgba(0,0,0,0.3);
+}
+
+.task-card h3 {
+  color: white;
+  margin-bottom: 8px;
+}
+
+.task-card p {
+  color: rgba(255,255,255,0.75);
+}
+
+.completed h3 {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+
+/* ==================================================
+   ACTION BUTTONS
+================================================== */
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.actions button {
+  width: 42px;
+  height: 42px;
+
+  border: none;
+  border-radius: 50%;
+
+  cursor: pointer;
+
+  color: white;
+  font-size: 1rem;
+
+  transition: all 0.3s ease;
+}
+
+.actions button:nth-child(1) {
+  background: #22c55e;
+}
+
+.actions button:nth-child(2) {
+  background: #3b82f6;
+}
+
+.actions button:nth-child(3) {
+  background: #f59e0b;
+}
+
+.actions button:nth-child(4) {
+  background: #ef4444;
+}
+
+.actions button:hover {
+  transform: scale(1.15) rotate(10deg);
+}
+
+
+/* ==================================================
+   PRIORITY BADGES
+================================================== */
+.priority-badge {
+  display: inline-block;
+
+  margin: 10px 0;
+  padding: 6px 14px;
+
+  border-radius: 999px;
+
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.priority-badge.high {
+  background: #ef4444;
+}
+
+.priority-badge.medium {
+  background: #facc15;
+  color: black;
+}
+
+.priority-badge.low {
+  background: #22c55e;
+}
+
+
+/* ==================================================
+   EMPTY STATE
+================================================== */
+.empty-state {
+  text-align: center;
+  color: white;
+
+  padding: 30px;
+}
+
+.empty-icon {
+  font-size: 70px;
+  margin-bottom: 12px;
+
+  animation: bounce 1.5s infinite;
+}
+
+
+/* ==================================================
+   ANIMATIONS
+================================================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes bounce {
+  0%,100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+
+/* ==================================================
+   RESPONSIVE DESIGN
+================================================== */
+
+@media (max-width: 768px) {
+
+  .header {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .task-form {
+    grid-template-columns: 1fr;
+  }
+
+  .filters {
+    flex-direction: column;
+  }
+
+  .task-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .actions {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .app {
+    padding: 10px;
+  }
+
+  .container {
+    padding: 18px;
+  }
+
+  .header h1 {
+    font-size: 1.5rem;
+    text-align: center;
+  }
+
+  .theme-btn {
+    width: 100%;
+  }
+}
